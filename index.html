@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory as Construction: start here</title>
+<meta name="description" content="One front door to Ian Pilon's work on agent memory: the idea, the blueprint, the build, the picture and the playground.">
+<style>
+  :root {
+    --bg: #E7EBEB; --card: #FBFCFC; --card-2: #F1F4F4;
+    --ink: #17221F; --muted: #566462; --faint: #7C8B88;
+    --line: #D3DBDA; --line-strong: #BFC9C8;
+    --accent: #0E7A70; --accent-2: #14988B; --accent-ghost: rgba(20,152,139,.10);
+    --life: #C6702A; --life-ghost: rgba(198,112,42,.12);
+    --shadow: 0 1px 2px rgba(20,34,31,.05), 0 8px 26px rgba(20,34,31,.07);
+    --serif: ui-serif, "Charter", "Iowan Old Style", "Palatino", Georgia, serif;
+    --sans: ui-sans-serif, -apple-system, "Helvetica Neue", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Cascadia Code", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0C1013; --card: #131A1D; --card-2: #0F1518;
+      --ink: #E7EEEC; --muted: #97A6A3; --faint: #6E7D7A;
+      --line: #212B2E; --line-strong: #2C393C;
+      --accent: #2FC6B6; --accent-2: #37D3C2; --accent-ghost: rgba(47,198,182,.09);
+      --life: #E39152; --life-ghost: rgba(227,145,82,.13);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
+
+  header { padding: 60px 0 26px; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5.2vw, 52px); line-height: 1.05; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: clamp(17px,2.2vw,20px); color: var(--muted); max-width: 64ch; margin: 0; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: var(--faint); margin: 40px 0 14px; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; position: relative; }
+  .row.two { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+  .card .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--card-2); }
+  .card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .3s; }
+  .card .shot:hover img { transform: scale(1.02); }
+  .card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .role { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .card.life .role { color: var(--life); }
+  .card h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.2; margin: 0; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .when { color: var(--ink); font-size: 14.5px; margin-top: 4px; }
+  .card .when b { font-weight: 600; }
+  .links { margin-top: auto; padding-top: 10px; display: flex; gap: 16px; font-family: var(--mono); font-size: 12.5px; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  .flow { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .04em; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin: 10px 0 0; }
+  .flow span:not(:empty)::before { content: "→ "; color: var(--accent); }
+
+  .quick { margin-top: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .quick table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  .quick td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .quick tr:last-child td { border-bottom: none; }
+  .quick td:first-child { color: var(--muted); width: 46%; }
+  .quick td:last-child { font-weight: 600; }
+  .quick td:last-child::before { content: "→ "; color: var(--accent); }
+
+  .deeper { margin-top: 18px; color: var(--muted); font-size: 15.5px; max-width: 80ch; }
+  footer { padding: 40px 0 60px; color: var(--faint); font-size: 13.5px; }
+
+  @media (max-width: 820px) {
+    .row, .row.two, .flow { grid-template-columns: 1fr; }
+    .flow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Memory as construction · start here</div>
+    <h1>Five projects, <em>one idea</em></h1>
+    <p class="lede">The idea: <b>memory is not storage to be retrieved; it is the process by which an agent keeps being itself over time.</b> Each project below takes that idea one step further. Read the top row left to right: why, then what, then a working build. The bottom row explains it for people.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kicker">From idea to working code</div>
+  <div class="row">
+    <article class="card">
+      <a class="shot" href="https://memory-as-construction-site.vercel.app"><img src="img/wiki.jpg" alt="The Memory as Construction wiki home page" loading="lazy"></a>
+      <div class="body">
+        <div class="role">1 · The idea</div>
+        <h2>Memory as Construction</h2>
+        <p>A wiki of the thinking and the sources: Conway (psychology), Levin (biology), Youssef, NapMem and the Proactive Memory Agent.</p>
+        <p class="when"><b>Read it for:</b> why.</p>
+        <div class="links"><a href="https://memory-as-construction-site.vercel.app">Open the wiki</a><a href="https://github.com/ianpilon/memory-as-construction-LLM-wiki">Repo</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="https://ianpilon.github.io/agent-memory-architecture/"><img src="img/arch.jpg" alt="The Agent Memory Architecture page" loading="lazy"></a>
+      <div class="body">
+        <div class="role">2 · The blueprint</div>
+        <h2>Agent Memory Architecture</h2>
+        <p>The idea as five layers an engineer could build, each marked: ship it now, stub it, or wait for research.</p>
+        <p class="when"><b>Read it for:</b> what to build.</p>
+        <div class="links"><a href="https://ianpilon.github.io/agent-memory-architecture/">Open the page</a><a href="https://github.com/ianpilon/agent-memory-architecture">Repo</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="https://ianpilon.github.io/hermes-foundational-memory/"><img src="img/hermes.jpg" alt="The Hermes Foundational Memory page" loading="lazy"></a>
+      <div class="body">
+        <div class="role">3 · The build</div>
+        <h2>Hermes Foundational Memory</h2>
+        <p>The blueprint built and tested for one real agent. A model suggests, plain code decides what is kept. The only one that is working code.</p>
+        <p class="when"><b>Read it for:</b> does it work.</p>
+        <div class="links"><a href="https://ianpilon.github.io/hermes-foundational-memory/">Open the page</a><a href="https://github.com/ianpilon/hermes-foundational-memory">Repo</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="flow"><span>turned into layers in the blueprint</span><span>built for one agent in Hermes</span><span></span></div>
+
+  <div class="kicker">Explaining the blueprint</div>
+  <div class="row two">
+    <article class="card life">
+      <a class="shot" href="https://ianpilon.github.io/agent-memory-architecture/living-loop.html"><img src="img/loop.jpg" alt="The Memory as a Living Loop page" loading="lazy"></a>
+      <div class="body">
+        <div class="role">The picture</div>
+        <h2>Memory as a Living Loop</h2>
+        <p>The whole idea as one circle: take in, keep, rebuild, act, with the agent's sense of itself in the middle.</p>
+        <p class="when"><b>Read it for:</b> one-glance understanding.</p>
+        <div class="links"><a href="https://ianpilon.github.io/agent-memory-architecture/living-loop.html">Open the page</a><a href="https://github.com/ianpilon/agent-memory-architecture">Repo</a></div>
+      </div>
+    </article>
+    <article class="card life">
+      <a class="shot" href="https://ianpilon.github.io/memory-field-notes/"><img src="img/notes.jpg" alt="Memory Field Notes, volume one" loading="lazy"></a>
+      <div class="body">
+        <div class="role">The playground</div>
+        <h2>Memory Field Notes</h2>
+        <p>Four interactive essays: how one memory wakes another, a live memory engine, why a recording is not a memory, and how every recall rewrites it.</p>
+        <p class="when"><b>Read it for:</b> trying it with your own hands.</p>
+        <div class="links"><a href="https://ianpilon.github.io/memory-field-notes/">Open the essays</a><a href="https://github.com/ianpilon/memory-field-notes">Repo</a></div>
+      </div>
+    </article>
+  </div>
+
+  <section class="quick">
+    <table>
+      <tr><td>Why is memory construction, not storage?</td><td>The idea (wiki)</td></tr>
+      <tr><td>What should an engineer build?</td><td>The blueprint</td></tr>
+      <tr><td>Does it actually work?</td><td>The build (Hermes)</td></tr>
+      <tr><td>Explain it in one picture</td><td>The living loop</td></tr>
+      <tr><td>Let me play with it</td><td>The field notes</td></tr>
+    </table>
+  </section>
+
+  <p class="deeper">Want the full family tree? The <a href="https://ianpilon.github.io/agent-memory-architecture/ecosystem.html">ecosystem map</a> traces every source to the layer it feeds and the work it became.</p>
+</main>
+
+<footer>
+  <div class="wrap">Ian Pilon · <a href="https://github.com/ianpilon/memory">This page's repo</a></div>
+</footer>
+
+</body>
+</html>

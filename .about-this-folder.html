@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why does this folder exist? memory-hub</title>
+<style>
+  :root { color-scheme: light dark; --ink:#1d1d1f; --soft:#5f6368; --line:#d9d9de; --paper:#ffffff; --band:#f5f5f7; --keep:#0a6b3d; --keepbg:#e6f4ec; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f2f2f4; --soft:#a4a8b0; --line:#3a3d44; --paper:#1c1d21; --band:#26282d; --keep:#7fd9a6; --keepbg:#1f3a2c; } }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 -apple-system, "Helvetica Neue", sans-serif; }
+  main { max-width:720px; padding:28px 32px 36px; }
+  .path { font:13px ui-monospace, Menlo, monospace; color:var(--soft); margin:0 0 6px; }
+  h1 { font-size:26px; line-height:1.2; margin:0 0 10px; }
+  .lead { font-size:17px; margin:0 0 16px; }
+  .verdict { display:inline-block; background:var(--keepbg); color:var(--keep); font-weight:600; padding:6px 12px; border-radius:6px; margin:0 0 24px; }
+  h2 { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin:26px 0 8px; }
+  p { margin:0 0 10px; }
+  table { border-collapse:collapse; width:100%; margin:4px 0 0; table-layout:fixed; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:13px; color:var(--soft); font-weight:600; background:var(--band); }
+  th:first-child { width:36%; }
+  td:first-child { font:13px ui-monospace, Menlo, monospace; overflow-wrap:anywhere; }
+  .foot { color:var(--soft); font-size:13px; margin-top:26px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="path">/Users/ianpilon/projects/apps/memory-hub</p>
+  <h1>memory-hub</h1>
+  <p class="lead">The "start here" page for your five memory projects, published at ianpilon.github.io/memory.</p>
+  <p class="verdict">Keep it. It is the live page's source.</p>
+
+  <h2>Why it was made</h2>
+  <p>You had five separate memory projects (the wiki, the blueprint, Hermes, the living loop and the field notes) and had lost track of how they fit together. Instead of merging them into one repository, which would break their links, this page sits in front of them and shows the order to read them in.</p>
+
+  <h2>What is in it</h2>
+  <table>
+    <tr><th>File</th><th>What it is</th></tr>
+    <tr><td>index.html</td><td>The whole page: one card per project, a "which one do I read" table and a link to the ecosystem map.</td></tr>
+    <tr><td>img/</td><td>Screenshots of each project's page, taken 17 December 2026.</td></tr>
+    <tr><td>README.md</td><td>The same list, for people who land on the GitHub repository.</td></tr>
+  </table>
+
+  <h2>What depends on it</h2>
+  <p>The GitHub repository ianpilon/memory serves this folder as a web page. The README of each memory project links here as "Start here". If a project's page changes a lot, retake its screenshot in img/.</p>
+
+  <p class="foot">Note written 17 December 2026.</p>
+</main>
+</body>
+</html>
